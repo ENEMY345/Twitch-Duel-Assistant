@@ -645,17 +645,19 @@
         }
 
         // Filtro especial para se3cret.
-        if (author === 'se3cret') {
-            const mentions = [
-                ...line.querySelectorAll(
-                    '[data-a-target="chat-message-mention"]'
-                )
-            ];
+        const mentions = [
+    ...line.querySelectorAll(
+        '[data-a-target="chat-message-mention"]'
+    )
+];
 
-            const mentionsMe = mentions.some(mention => {
-                return normalizeUsername(mention.textContent) ===
-                    myUsername;
-            });
+const mentionsMe = mentions.some(mention => {
+    return normalizeUsername(mention.textContent) === myUsername;
+}) || new RegExp(
+    '@' + myUsername.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+    '(?![a-zA-Z0-9_])',
+    'i'
+).test(message);
 
             if (mentionsMe) {
                 line.style.display = '';
