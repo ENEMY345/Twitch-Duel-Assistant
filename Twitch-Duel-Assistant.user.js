@@ -1,4 +1,3 @@
-```javascript
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
@@ -920,4 +919,3 @@
     );
 
 })();
-```
