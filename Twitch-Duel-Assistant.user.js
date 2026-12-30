@@ -1,8 +1,8 @@
-
+```javascript
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.0
+// @version      3.1.1
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
@@ -654,15 +654,15 @@
             }
         }
 
-        // Conservar mensajes de Rare Hunter.
-        if (/rare\s*hunter/i.test(message)) {
-            line.style.display = '';
-            processed.add(line);
-            return;
-        }
-
         // Filtro especial exclusivamente para se3cret.
+        // Mostrar mensajes que me mencionen o que sean generales.
+        // Ocultar mensajes dirigidos exclusivamente a otros usuarios.
         if (author === 'se3cret') {
+            const escapedUsername = myUsername.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                '\\$&'
+            );
+
             const mentions = [
                 ...line.querySelectorAll(
                     '[data-a-target="chat-message-mention"]'
@@ -672,22 +672,22 @@
             const mentionsMe = mentions.some(mention => {
                 return normalizeUsername(mention.textContent) === myUsername;
             }) || new RegExp(
-                '@' + myUsername.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-                '(?![a-zA-Z0-9_])',
+                '@\\s*' + escapedUsername + '(?![a-zA-Z0-9_])',
                 'i'
             ).test(message);
 
-            if (mentionsMe) {
-                line.style.display = '';
-                processed.add(line);
-                return;
-            }
+            const mentionsAnyone =
+                mentions.length > 0 ||
+                /@[a-zA-Z0-9_]+/.test(message);
 
-            if (mentions.length > 0) {
+            if (!mentionsMe && mentionsAnyone) {
                 line.style.display = 'none';
                 processed.add(line);
                 return;
             }
+
+            // Es una mención hacia mí o un mensaje general.
+            line.style.display = '';
         }
 
         // Detectar anuncio de reto normal.
@@ -900,7 +900,8 @@
     scanNode(document.body);
 
     console.log(
-        '[Duel Assistant] Iniciado correctamente v3.0.4'
+        '[Duel Assistant] Iniciado correctamente v3.1.1'
     );
 
 })();
+```
