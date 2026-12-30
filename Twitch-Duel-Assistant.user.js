@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
-// @namespace    twitch-duel-assistant
+// @namespace    https://github.com/ENEMY345/Twitch-Duel-Assistant
 // @version      3.0.0
-// @description  Asistente de retos y filtros de chat para Twitch
+// @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
 // @noframes
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
+// @downloadURL  https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
 // ==/UserScript==
 (() => {
     'use strict';
