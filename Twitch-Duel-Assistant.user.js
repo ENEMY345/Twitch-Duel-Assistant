@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    https://github.com/ENEMY345/Twitch-Duel-Assistant
-// @version      3.0.0
+// @version      3.0.1
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
