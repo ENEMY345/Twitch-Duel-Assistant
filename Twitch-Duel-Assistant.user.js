@@ -6,7 +6,8 @@
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
 // @noframes
-// @grant        none
+// @grant        GM_getValue
+// @grant        GM_setValue
 // @updateURL    https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
 // @downloadURL  https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
 // ==/UserScript==
@@ -14,12 +15,35 @@
     'use strict';
 
     const CONFIG = {
-        username: 'TU_USUARIO',
-        hideDuelMessages: true,
-        hideCommands: true,
-        challengeDuration: 15,
-        rareHunterDuration: 30
-    };
+    username: GM_getValue('username', ''),
+    hideDuelMessages: true,
+    hideCommands: true,
+    challengeDuration: 15,
+    rareHunterDuration: 30
+};
+    function setUsername() {
+    const currentUsername = GM_getValue('username', '');
+
+    const newUsername = prompt(
+        'Introduce tu nombre de usuario de Twitch (sin @):',
+        currentUsername
+    );
+
+    if (newUsername === null) return;
+
+    const username = newUsername.trim().replace(/^@/, '');
+
+    if (!username) {
+        alert('El nombre de usuario no puede estar vacío.');
+        return;
+    }
+
+    GM_setValue('username', username);
+
+    alert('Username guardado. Recarga Twitch para aplicar el cambio.');
+
+    console.log('[Duel Assistant] Username guardado:', username);
+}
 
     const hiddenCommands = [
         '!sobre',
@@ -652,9 +676,9 @@
 ];
 
 const mentionsMe = mentions.some(mention => {
-    return normalizeUsername(mention.textContent) === myUsername;
+    return normalizeUsername(mention.textContent) === username;
 }) || new RegExp(
-    '@' + myUsername.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+    '@' + username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
     '(?![a-zA-Z0-9_])',
     'i'
 ).test(message);
