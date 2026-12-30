@@ -7,8 +7,8 @@
 // @run-at       document-idle
 // @noframes
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
-// @downloadURL  https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
+// @updateURL    https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
+// @downloadURL  https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
 // ==/UserScript==
 (() => {
     'use strict';
