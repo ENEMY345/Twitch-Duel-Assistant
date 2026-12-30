@@ -65,7 +65,7 @@ https://www.tampermonkey.net/
 
 Click the link below:
 
-**[INSTALL TWITCH DUEL ASSISTANT](PASTE_YOUR_RAW_GITHUB_LINK_HERE)**
+[**INSTALL TWITCH DUEL ASSISTANT**](https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js)
 
 Tampermonkey will open an installation screen.
 
