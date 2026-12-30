@@ -76,21 +76,10 @@ Review the script and click **Install**.
 
 After installation:
 
-1. Open the Tampermonkey dashboard.
-2. Find Twitch Duel Assistant.
-3. Click Edit.
-4. Find the `CONFIG` section near the beginning of the script.
-5. Replace `YOUR_TWITCH_USERNAME` with your Twitch username.
+Open Twitch and configure your username
+The first time you open Twitch after installing the script, a prompt will ask for your Twitch username. Enter your username to complete the setup.
 
-Example:
-
-```javascript
-username: 'YOUR_TWITCH_USERNAME',
-```
-
-6. Save the script.
-
-That's it! Visit a Twitch channel where the duel system is supported.
+That's it! Your username is saved automatically, so you won't be asked again when you open Twitch in the future.
 
 ---
 
