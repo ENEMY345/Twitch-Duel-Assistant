@@ -1,49 +1,51 @@
+
 // ==UserScript==
 // @name         Twitch Duel Assistant
-// @namespace    https://github.com/ENEMY345/Twitch-Duel-Assistant
-// @version      3.0.3
+// @namespace    twitch-duel-assistant
+// @version      3.0.4
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
 // @noframes
 // @grant        GM_getValue
 // @grant        GM_setValue
-// @updateURL    https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
-// @downloadURL  https://github.com/ENEMY345/Twitch-Duel-Assistant/raw/refs/heads/main/Twitch-Duel-Assistant.user.js
+// @updateURL    https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
+// @downloadURL  https://raw.githubusercontent.com/ENEMY345/Twitch-Duel-Assistant/main/Twitch-Duel-Assistant.user.js
 // ==/UserScript==
+
 (() => {
     'use strict';
 
-    const CONFIG = {
-    username: GM_getValue('username', ''),
-    hideDuelMessages: true,
-    hideCommands: true,
-    challengeDuration: 15,
-    rareHunterDuration: 30
-};
-    function setUsername() {
-    const currentUsername = GM_getValue('username', '');
+    // ==========================================
+    // CONFIGURACIÓN
+    // ==========================================
 
-    const newUsername = prompt(
-        'Introduce tu nombre de usuario de Twitch (sin @):',
-        currentUsername
-    );
+    let savedUsername = GM_getValue('username', '');
 
-    if (newUsername === null) return;
+    // Solicitar username en la primera instalación.
+    if (!savedUsername || !savedUsername.trim()) {
+        const enteredUsername = prompt(
+            '¡Bienvenido a Twitch Duel Assistant!\n\nIntroduce tu nombre de usuario de Twitch (sin @):'
+        );
 
-    const username = newUsername.trim().replace(/^@/, '');
+        if (!enteredUsername || !enteredUsername.trim()) {
+            alert(
+                'Necesitas configurar tu username para utilizar Twitch Duel Assistant.'
+            );
+            return;
+        }
 
-    if (!username) {
-        alert('El nombre de usuario no puede estar vacío.');
-        return;
+        savedUsername = enteredUsername.trim().replace(/^@/, '');
+        GM_setValue('username', savedUsername);
     }
 
-    GM_setValue('username', username);
-
-    alert('Username guardado. Recarga Twitch para aplicar el cambio.');
-
-    console.log('[Duel Assistant] Username guardado:', username);
-}
+    const CONFIG = {
+        username: savedUsername,
+        hideDuelMessages: true,
+        hideCommands: true,
+        challengeDuration: 15,
+        rareHunterDuration: 30
+    };
 
     const hiddenCommands = [
         '!sobre',
@@ -80,18 +82,17 @@
     // ==========================================
 
     const challengeRegex = new RegExp(
-    'reta a todo el chat|pele(a|á) el primero en\\s*!aceptar|' +
-    '(?:^|\\s)(?:cheer5\\s+)?!duelo\\s+(?:todos|@?' +
-    CONFIG.username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-    ')(?:\\s|$)',
-    'i'
-);
+        'reta a todo el chat|pele(a|á) el primero en\\s*!aceptar|' +
+        '(?:^|\\s)(?:cheer5\\s+)?!duelo\\s+(?:todos|@?' +
+        CONFIG.username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+        ')(?:\\s|$)',
+        'i'
+    );
 
-    const acceptRegex =
-        /^\s*!aceptar\s*$/i;
+    const acceptRegex = /^\s*!aceptar\s*$/i;
 
     const rareHunterRegex =
-    /Llegó el Rare Hunter con\s*✨\s*(.+?)\s*\(([^)]+)\)[.!¡]?\s*!duel/i;
+        /Llegó el Rare Hunter con\s*✨\s*(.+?)\s*\(([^)]+)\)[.!¡]?\s*!duel/i;
 
     const redeemRegex =
         /retar a duelo.*canjeado/i;
@@ -124,7 +125,6 @@
     // ENVÍO DE COMANDOS A TWITCH
     // ==========================================
 
-    // Método original utilizado para enviar !duel.
     function sendChatCommand(command, onSuccess) {
         const input = document.querySelector(
             '[data-a-target="chat-input"][contenteditable="true"]'
@@ -306,24 +306,24 @@
                 opacity: .5;
                 cursor: default;
             }
+
             .tda-decline-button {
-    width: 100%;
-    padding: 9px;
-    margin-top: 8px;
-    border: 1px solid #555;
-    border-radius: 7px;
-    background: #29292e;
-    color: #ccc;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
+                width: 100%;
+                padding: 9px;
+                margin-top: 8px;
+                border: 1px solid #555;
+                border-radius: 7px;
+                background: #29292e;
+                color: #ccc;
+                font-size: 12px;
+                font-weight: bold;
+                cursor: pointer;
+            }
 
-.tda-decline-button:hover {
-    background: #414147;
-    color: white;
-}
-
+            .tda-decline-button:hover {
+                background: #414147;
+                color: white;
+            }
         `;
 
         document.head.appendChild(style);
@@ -341,15 +341,15 @@
         panel = document.createElement('div');
 
         panel.innerHTML = `
-    <div class="tda-title">⚔ RETO DISPONIBLE</div>
-    <div class="tda-description">
-        ¡Sé el primero en aceptar!
-    </div>
-    <div class="tda-timer">15s</div>
-    <button class="tda-button">¡ACEPTAR!</button>
-    <button class="tda-decline-button">NO ACEPTAR</button>
-    <div class="tda-footer">Twitch Duel Assistant</div>
-`;
+            <div class="tda-title">⚔ RETO DISPONIBLE</div>
+            <div class="tda-description">
+                ¡Sé el primero en aceptar!
+            </div>
+            <div class="tda-timer">15s</div>
+            <button class="tda-button">¡ACEPTAR!</button>
+            <button class="tda-decline-button">NO ACEPTAR</button>
+            <div class="tda-footer">Twitch Duel Assistant</div>
+        `;
 
         Object.assign(panel.style, {
             position: 'fixed',
@@ -374,9 +374,9 @@
             .addEventListener('click', sendAccept);
 
         panel.querySelector('.tda-decline-button')
-    .addEventListener('click', () => {
-        closePanel('Reto rechazado manualmente');
-    });
+            .addEventListener('click', () => {
+                closePanel('Reto rechazado manualmente');
+            });
     }
 
     function closePanel(reason = '') {
@@ -433,14 +433,14 @@
         );
 
         if (!input) {
-            console.error('[Duel Assistant] No se encontró el editor de Twitch.');
+            console.error(
+                '[Duel Assistant] No se encontró el editor de Twitch.'
+            );
             return;
         }
 
         input.focus();
 
-        // Insertar el comando mediante el evento Paste
-        // que reconoce el editor Slate.
         const clipboard = new DataTransfer();
         clipboard.setData('text/plain', '!aceptar');
 
@@ -452,21 +452,20 @@
 
         input.dispatchEvent(pasteEvent);
 
-        // Dar tiempo a Slate para procesar el texto.
         setTimeout(() => {
-
             const currentInput = document.querySelector(
                 '[data-a-target="chat-input"][contenteditable="true"]'
             );
 
             if (!currentInput) {
-                console.error('[Duel Assistant] Editor desapareció.');
+                console.error(
+                    '[Duel Assistant] Editor desapareció.'
+                );
                 return;
             }
 
             currentInput.focus();
 
-            // Enviar mediante Enter.
             currentInput.dispatchEvent(new KeyboardEvent('keydown', {
                 key: 'Enter',
                 code: 'Enter',
@@ -597,12 +596,6 @@
                 closeRarePanel('Tiempo agotado');
             }
         }, 200);
-
-        console.log(
-            '[Duel Assistant] Rare Hunter detectado:',
-            cardName,
-            rarity
-        );
     }
 
     function sendRareDuel() {
@@ -668,20 +661,21 @@
             return;
         }
 
-        // Filtro especial para se3cret.
-        const mentions = [
-    ...line.querySelectorAll(
-        '[data-a-target="chat-message-mention"]'
-    )
-];
+        // Filtro especial exclusivamente para se3cret.
+        if (author === 'se3cret') {
+            const mentions = [
+                ...line.querySelectorAll(
+                    '[data-a-target="chat-message-mention"]'
+                )
+            ];
 
-const mentionsMe = mentions.some(mention => {
-    return normalizeUsername(mention.textContent) === username;
-}) || new RegExp(
-    '@' + username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-    '(?![a-zA-Z0-9_])',
-    'i'
-).test(message);
+            const mentionsMe = mentions.some(mention => {
+                return normalizeUsername(mention.textContent) === myUsername;
+            }) || new RegExp(
+                '@' + myUsername.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+                '(?![a-zA-Z0-9_])',
+                'i'
+            ).test(message);
 
             if (mentionsMe) {
                 line.style.display = '';
@@ -720,7 +714,6 @@ const mentionsMe = mentions.some(mention => {
                 author,
                 message
             );
-
 
             if (CONFIG.hideDuelMessages) {
                 line.style.display = 'none';
@@ -761,13 +754,13 @@ const mentionsMe = mentions.some(mention => {
             '[data-test-selector="user-notice-line"]'
         )) return;
 
-        // Detectar la recompensa "Retar a duelo canjeado".
         const fullRewardText = (
             line.innerText ||
             line.textContent ||
             ''
         ).replace(/\s+/g, ' ').trim();
 
+        // Detectar recompensa "Retar a duelo canjeado".
         if (duelRewardRegex.test(fullRewardText)) {
             console.log(
                 '[Duel Assistant] Recompensa de reto detectada:',
@@ -783,7 +776,7 @@ const mentionsMe = mentions.some(mention => {
             return;
         }
 
-        // Mantener el filtro anterior de "Abrir un sobre de cartas".
+        // Filtro anterior de "Abrir un sobre de cartas".
         const elements = [
             line,
             ...line.querySelectorAll('div')
@@ -907,7 +900,7 @@ const mentionsMe = mentions.some(mention => {
     scanNode(document.body);
 
     console.log(
-        '[Duel Assistant] Iniciado correctamente v2.9'
+        '[Duel Assistant] Iniciado correctamente v3.0.4'
     );
 
 })();
