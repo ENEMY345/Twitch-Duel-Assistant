@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.4
+// @version      3.1.5
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
