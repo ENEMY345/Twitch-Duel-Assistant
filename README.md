@@ -45,7 +45,8 @@ Screenshots of the assistant in action:
 
 **Rare Hunter**
 
-[ADD YOUR RARE HUNTER PANEL SCREENSHOT HERE]
+<img width="319" height="397" alt="image" src="https://github.com/user-attachments/assets/4cef2604-b098-4078-8999-3bb628090e8c" />
+
 
 ---
 
