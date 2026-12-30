@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.2
+// @version      3.1.3
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
@@ -46,6 +46,8 @@
         challengeDuration: 15,
         rareHunterDuration: 30
     };
+
+    console.log('[Duel Assistant] Tu username guardado es:', CONFIG.username);
 
     const hiddenCommands = [
         '!sobre',
