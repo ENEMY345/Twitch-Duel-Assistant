@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.3
+// @version      3.1.4
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
@@ -15,6 +15,7 @@
 
 (() => {
     'use strict';
+    console.log('[Duel Assistant] ¡EL SCRIPT SE ESTÁ EJECUTANDO!');
 
     // ==========================================
     // CONFIGURACIÓN
