@@ -40,7 +40,8 @@ Screenshots of the assistant in action:
 
 **Normal Duel Challenge**
 
-[ADD YOUR NORMAL DUEL PANEL SCREENSHOT HERE]
+<img width="302" height="388" alt="image" src="https://github.com/user-attachments/assets/8b4f95a8-36e1-421e-8ec4-b31e378c6ffa" />
+
 
 **Rare Hunter**
 
