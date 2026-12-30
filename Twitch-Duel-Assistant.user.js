@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.5
+// @version      3.1.6
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
@@ -624,6 +624,12 @@
     // ==========================================
     // MENSAJES NORMALES DEL CHAT
     // ==========================================
+    function normalizeUsername(value) {
+    return String(value || '')
+        .trim()
+        .replace(/^@/, '')
+        .toLowerCase();
+}
 
     function processLine(line) {
         if (!line || processed.has(line)) return;
