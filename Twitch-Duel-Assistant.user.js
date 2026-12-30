@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Twitch Duel Assistant
 // @namespace    twitch-duel-assistant
-// @version      3.1.1
+// @version      3.1.2
 // @description  A Twitch duel challenge and Rare Hunter assistant
 // @match        https://www.twitch.tv/*
 // @run-at       document-idle
@@ -114,12 +114,25 @@
     const rewardRegex =
         /canjeó\s+Abrir un sobre de cartas/i;
 
-    function normalizeUsername(username) {
-        return (username || '')
-            .trim()
-            .replace(/^@/, '')
-            .toLowerCase();
-    }
+    function changeUsername() {
+    const newUsername = prompt(
+        'Introduce tu nuevo username de Twitch (sin @):',
+        CONFIG.username
+    );
+
+    if (!newUsername || !newUsername.trim()) return;
+
+    CONFIG.username = newUsername.trim().replace(/^@/, '');
+
+    GM_setValue('username', CONFIG.username);
+
+    console.log(
+        '[Duel Assistant] Username actualizado:',
+        CONFIG.username
+    );
+
+    alert('Username actualizado correctamente. Recarga Twitch para aplicar todos los cambios.');
+}
 
     // ==========================================
     // ENVÍO DE COMANDOS A TWITCH
